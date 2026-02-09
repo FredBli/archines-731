@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Administration - ARCHIVES R.L731</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .btn-primary {
+            @apply px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors;
+        }
+        .btn-secondary {
+            @apply px-3 py-1 bg-gray-500 text-white text-sm rounded hover:bg-gray-600 transition-colors;
+        }
+        .btn-danger {
+            @apply px-3 py-1 bg-red-500 text-white text-sm rounded hover:bg-red-600 transition-colors;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+<!-- Header -->
+<header class="gradient-bg text-white shadow-lg">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between py-6">
+<div class="flex items-center space-x-4">
+<div class="flex-shrink-0">
+<i class="h-8 w-8 text-white" data-lucide="settings"></i>
+</div>
+<div>
+<h1 class="text-2xl font-bold">Administration - ARCHIVES R.L731</h1>
+<p class="text-blue-100 text-sm mt-1">Interface de gestion complète</p>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<button class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-4 py-2 rounded-lg transition-colors" onclick="window.location.href='index.html'">
+<i class="h-4 w-4 inline mr-2" data-lucide="home"></i>
+                        Retour Accueil
+                    </button>
+</div>
+</div>
+</div>
+</header>
+<!-- Navigation -->
+<nav class="bg-white shadow-sm border-b">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex space-x-8">
+<button class="py-4 px-1 border-b-2 border-indigo-500 font-medium text-sm text-indigo-600" id="dashboardTab" onclick="showMainTab('dashboard')">
+                    Tableau de bord
+                </button>
+<button class="py-4 px-1 border-b-2 border-transparent font-medium text-sm text-gray-500 hover:text-gray-700" id="adherentsTab" onclick="showMainTab('adherents')">
+                    Adhérents
+                </button>
+<button class="py-4 px-1 border-b-2 border-transparent font-medium text-sm text-gray-500 hover:text-gray-700" id="documentsTab" onclick="showMainTab('documents')">
+                    Documents
+                </button>
+<button class="py-4 px-1 border-b-2 border-transparent font-medium text-sm text-gray-500 hover:text-gray-700" id="photosVideosTab" onclick="showMainTab('photosVideos')">
+                    Photos &amp; Vidéos
+                </button>
+<button class="py-4 px-1 border-b-2 border-transparent font-medium text-sm text-gray-500 hover:text-gray-700" id="histoireTab" onclick="showMainTab('histoire')">
+                    Histoire
+                </button>
+</div>
+</div>
+</nav>
+<!-- Contenu Principal -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<!-- Tableau de bord -->
+<div class="tab-content" id="dashboardContent">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<div class="bg-blue-50 rounded-lg p-6">
+<div class="flex items-center">
+<div class="flex-shrink-0">
+<i class="h-8 w-8 text-blue-600" data-lucide="users"></i>
+</div>
+<div class="ml-4">
+<h3 class="text-lg font-medium text-blue-900">Adhérents</h3>
+<p class="text-2xl font-bold text-blue-600" id="adherentsCount">0</p>
+</div>
+</div>
+</div>
+<div class="bg-green-50 rounded-lg p-6">
+<div class="flex items-center">
+<div class="flex-shrink-0">
+<i class="h-8 w-8 text-green-600" data-lucide="file-text"></i>
+</div>
+<div class="ml-4">
+<h3 class="text-lg font-medium text-green-900">Documents</h3>
+<p class="text-2xl font-bold text-green-600" id="documentsCount">0</p>
+</div>
+</div>
+</div>
+<div class="bg-purple-50 rounded-lg p-6">
+<div class="flex items-center">
+<div class="flex-shrink-0">
+<i class="h-8 w-8 text-purple-600" data-lucide="image"></i>
+</div>
+<div class="ml-4">
+<h3 class="text-lg font-medium text-purple-900">Photos</h3>
+<p class="text-2xl font-bold text-purple-600" id="photosCount">0</p>
+</div>
+</div>
+</div>
+<div class="bg-orange-50 rounded-lg p-6">
+<div class="flex items-center">
+<div class="flex-shrink-0">
+<i class="h-8 w-8 text-orange-600" data-lucide="video"></i>
+</div>
+<div class="ml-4">
+<h3 class="text-lg font-medium text-orange-900">Vidéos</h3>
+<p class="text-2xl font-bold text-orange-600" id="videosCount">0</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Actions rapides -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="bg-white rounded-lg shadow-md p-6">
+<h3 class="text-lg font-medium text-gray-900 mb-4">Gestion des Adhérents</h3>
+<div class="space-y-3">
+<button class="w-full btn-primary" onclick="openAdherentModal()">
+<i class="h-4 w-4 inline mr-2" data-lucide="user-plus"></i>
+                            Nouvel Adhérent
+                        </button>
+<button class="w-full px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors" onclick="importAdherents()">
+<i class="h-4 w-4 inline mr-2" data-lucide="upload"></i>
+                            Importer Excel
+                        </button>
+<button class="w-full px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition-colors" onclick="exportAdherents()">
+<i class="h-4 w-4 inline mr-2" data-lucide="download"></i>
+                            Exporter Excel
+                        </button>
+</div>
+</div>
+<div class="bg-white rounded-lg shadow-md p-6">
+<h3 class="text-lg font-medium text-gray-900 mb-4">Gestion des Documents</h3>
+<div class="space-y-3">
+<button class="w-full btn-primary" onclick="openDocumentModal()">
+<i class="h-4 w-4 inline mr-2" data-lucide="file-plus"></i>
+                            Nouveau Document
+                        </button>
+<button class="w-full px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors" onclick="importDocuments()">
+<i class="h-4 w-4 inline mr-2" data-lucide="upload"></i>
+                            Importer Excel
+                        </button>
+<button class="w-full px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition-colors" onclick="exportDocuments()">
+<i class="h-4 w-4 inline mr-2" data-lucide="download"></i>
+                            Exporter Excel
+                        </button>
+</div>
+</div>
+<div class="bg-white rounded-lg shadow-md p-6">
+<h3 class="text-lg font-medium text-gray-900 mb-4">Gestion Multimédia</h3>
+<div class="space-y-3">
+<button class="w-full px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition-colors" onclick="openPhotoModal()">
+<i class="h-4 w-4 inline mr-2" data-lucide="image-plus"></i>
+                            Nouvelle Photo
+                        </button>
+<button class="w-full px-4 py-2 bg-orange-600 text-white rounded-md hover:bg-orange-700 transition-colors" onclick="openVideoModal()">
+<i class="h-4 w-4 inline mr-2" data-lucide="video"></i>
+                            Nouvelle Vidéo
+                        </button>
+<button class="w-full px-4 py-2 bg-yellow-600 text-white rounded-md hover:bg-yellow-700 transition-colors" onclick="editHistoire()">
+<i class="h-4 w-4 inline mr-2" data-lucide="edit"></i>
+                            Modifier Histoire
+                        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Gestion des Adhérents -->
+<div class="tab-content hidden" id="adherentsContent">
+<div class="bg-white rounded-lg shadow-md p-6">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-semibold text-gray-900">Gestion des Adhérents</h2>
+<button class="btn-primary" onclick="openAdherentModal()">
+<i class="h-4 w-4 inline mr-2" data-lucide="user-plus"></i>
+                        Nouvel Adhérent
+                    </button>
+</div>
+<div class="mb-4 flex space-x-4">
+<button class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors" onclick="importAdherents()">
+<i class="h-4 w-4 inline mr-2" data-lucide="upload"></i>
+                        Importer Excel
+                    </button>
+<button class="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition-colors" onclick="exportAdherents()">
+<i class="h-4 w-4 inline mr-2" data-lucide="download"></i>
+                        Exporter Excel
+                    </button>
+</div>
+<div class="overflow-x-auto">
+<table class="min-w-full divide-y divide-gray-200">
+<thead class="bg-gray-50">
+<tr>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nom</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Prénom</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Matricule</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Grade</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+</tr>
+</thead>
+<tbody class="bg-white divide-y divide-gray-200" id="adherentsTableBody">
+<!-- Les adhérents seront chargés ici -->
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Gestion des Documents -->
+<div class="tab-content hidden" id="documentsContent">
+<div class="bg-white rounded-lg shadow-md p-6">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-semibold text-gray-900">Gestion des Documents</h2>
+<button class="btn-primary" onclick="openDocumentModal()">
+<i class="h-4 w-4 inline mr-2" data-lucide="file-plus"></i>
+                        Nouveau Document
+                    </button>
+</div>
+<div class="mb-4 flex space-x-4">
+<button class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors" onclick="importDocuments()">
+<i class="h-4 w-4 inline mr-2" data-lucide="upload"></i>
+                        Importer Excel
+                    </button>
+<button class="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition-colors" onclick="exportDocuments()">
+<i class="h-4 w-4 inline mr-2" data-lucide="download"></i>
+                        Exporter Excel
+                    </button>
+</div>
+<div class="overflow-x-auto">
+<table class="min-w-full divide-y divide-gray-200">
+<thead class="bg-gray-50">
+<tr>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nom</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Conférencier</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Niveau</th>
+<th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+</tr>
+</thead>
+<tbody class="bg-white divide-y divide-gray-200" id="documentsTableBody">
+<!-- Les documents seront chargés ici -->
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Gestion Photos & Vidéos -->
+<div class="tab-content hidden" id="photosVideosContent">
+<div class="space-y-8">
+<!-- Photos -->
+<div class="bg-white rounded-lg shadow-md p-6">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-semibold text-gray-900">📸 Gestion des Photos</h2>
+<button class="px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition-colors" onclick="openPhotoModal()">
+<i class="h-4 w-4 inline mr-2" data-lucide="image-plus"></i>
+                            Nouvelle Photo
+                        </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="photosAdminList">
+<!-- Les photos seront chargées ici -->
+</div>
+</div>
+<!-- Vidéos -->
+<div class="bg-white rounded-lg shadow-md p-6">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-semibold text-gray-900">🎥 Gestion des Vidéos</h2>
+<button class="px-4 py-2 bg-orange-600 text-white rounded-md hover:bg-orange-700 transition-colors" onclick="openVideoModal()">
+<i class="h-4 w-4 inline mr-2" data-lucide="video"></i>
+                            Nouvelle Vidéo
+                        </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="videosAdminList">
+<!-- Les vidéos seront chargées ici -->
+</div>
+</div>
+</div>
+</div>
+<!-- Gestion Histoire -->
+<div class="tab-content hidden" id="histoireContent">
+<div class="bg-white rounded-lg shadow-md p-6">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-semibold text-gray-900">Gestion de l'Histoire</h2>
+<button class="btn-primary" onclick="editHistoire()">
+<i class="h-4 w-4 inline mr-2" data-lucide="edit"></i>
+                        Modifier
+                    </button>
+</div>
+<div class="prose max-w-none bg-gray-50 p-4 rounded-lg" id="histoirePreview">
+<!-- L'aperçu de l'histoire sera affiché ici -->
+</div>
+</div>
+</div>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>

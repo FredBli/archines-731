@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ARCHIVES - R.L731 "Etoile du Temple"</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .nav-tab {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .nav-tab:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-tab.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-bottom: 2px solid white;
+        }
+        
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .degree-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .degree-card.apprenti {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .degree-card.compagnon {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+        
+        .degree-card.maitre {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        .degree-card.disabled {
+            background: linear-gradient(135deg, #bdc3c7 0%, #95a5a6 100%);
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-small {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+            border-radius: 0.25rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-edit {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .btn-edit:hover {
+            background: #2563eb;
+        }
+        
+        .btn-delete {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .btn-delete:hover {
+            background: #dc2626;
+        }
+        
+        .document-item {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .document-item:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border-color: #667eea;
+        }
+        
+        .media-item {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .media-item:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border-color: #667eea;
+        }
+        
+        .alert {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .alert-success {
+            background-color: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+        
+        .alert-error {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+        
+        .stats-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+        
+        .category-item {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .category-item:hover {
+            background: #f8fafc;
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+        
+        .category-icon {
+            width: 2rem;
+            height: 2rem;
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+        }
+        
+        .logo-container {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .logo-img {
+            max-height: 120px;
+            max-width: 200px;
+            object-fit: contain;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+<!-- Header -->
+<header class="gradient-bg text-white shadow-lg">
+<div class="container mx-auto px-4 py-6">
+<div class="flex justify-between items-center">
+<div class="text-center flex-1">
+<h1 class="text-3xl font-bold mb-2">ARCHIVES - R.L731 "Etoile du Temple"</h1>
+<p class="text-lg opacity-90">La navigation et la consultation des documents sont autorisées par degré et au moyen des identifiants communiqués.</p>
+</div>
+<div class="flex space-x-4">
+<button class="btn-secondary" id="loginBtn" onclick="openLoginModal()">
+<i class="h-4 w-4 inline mr-2" data-lucide="user"></i>
+                        Accès Membres
+                    </button>
+<button class="btn-secondary" id="logoutBtn" onclick="logout()" style="display: none;">
+<i class="h-4 w-4 inline mr-2" data-lucide="log-out"></i>
+                        Déconnexion
+                    </button>
+<button class="btn-secondary" id="addLogoBtn" onclick="openLogoModal()" style="display: none;">
+<i class="h-4 w-4 inline mr-2" data-lucide="image"></i>
+                        Logo
+                    </button>
+</div>
+</div>
+</div>
+</header>
+<!-- Navigation Tabs -->
+<nav class="bg-white shadow-sm border-b">
+<div class="container mx-auto px-4">
+<div class="flex space-x-8">
+<button class="nav-tab px-4 py-3 text-gray-700 font-medium active" id="accueilTab" onclick="showTab('accueil')">
+<i class="h-4 w-4 inline mr-2" data-lucide="home"></i>
+                    Accueil
+                </button>
+<button class="nav-tab px-4 py-3 text-gray-700 font-medium" id="apprentiTab" onclick="showTab('apprenti')" style="display: none;">
+<i class="h-4 w-4 inline mr-2" data-lucide="book-open"></i>
+                    1er Degré
+                </button>
+<button class="nav-tab px-4 py-3 text-gray-700 font-medium" id="compagnonTab" onclick="showTab('compagnon')" style="display: none;">
+<i class="h-4 w-4 inline mr-2" data-lucide="compass"></i>
+                    2ème Degré
+                </button>
+<button class="nav-tab px-4 py-3 text-gray-700 font-medium" id="maitreTab" onclick="showTab('maitre')" style="display: none;">
+<i class="h-4 w-4 inline mr-2" data-lucide="crown"></i>
+                    3ème Degré
+                </button>
+<button class="nav-tab px-4 py-3 text-gray-700 font-medium" id="histoireTab" onclick="showTab('histoire')" style="display: none;">
+<i class="h-4 w-4 inline mr-2" data-lucide="scroll"></i>
+                    Histoire
+                </button>
+<button class="nav-tab px-4 py-3 text-gray-700 font-medium" id="mediasTab" onclick="showTab('medias')" style="display: none;">
+<i class="h-4 w-4 inline mr-2" data-lucide="camera"></i>
+                    Photos &amp; Vidéos
+                </button>
+<button class="nav-tab px-4 py-3 text-gray-700 font-medium" id="administrationTab" onclick="showTab('administration')" style="display: none;">
+<i class="h-4 w-4 inline mr-2" data-lucide="settings"></i>
+                    Administration
+                </button>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="container mx-auto px-4 py-8">
+<!-- Accueil Content -->
+<div class="content-section active" id="accueilContent">
+<!-- Logo Section -->
+<div class="logo-container">
+<img alt="Logo de la Loge" class="logo-img mx-auto hidden" id="logoImg"/>
+</div>
+<!-- Degree Cards -->
+<div class="grid md:grid-cols-3 gap-8 mb-12">
+<!-- Apprenti Card -->
+<div class="degree-card apprenti text-white rounded-lg p-6 card-hover disabled" id="apprentiCard" onclick="showTab('apprenti')">
+<div class="text-center">
+<i class="h-12 w-12 mx-auto mb-4" data-lucide="book-open"></i>
+<h3 class="text-xl font-bold mb-2">1er Degré R.E.A.A</h3>
+<p class="opacity-90 mb-4">Apprenti Franc-Maçon</p>
+<div class="space-y-2">
+<div class="category-item bg-white bg-opacity-20 text-white border-white border-opacity-30" onclick="event.stopPropagation(); showCategoryDocuments('apprenti', 'adherents')">
+<span>👥 Adhérents</span>
+<i class="h-4 w-4" data-lucide="chevron-right"></i>
+</div>
+<div class="category-item bg-white bg-opacity-20 text-white border-white border-opacity-30" onclick="event.stopPropagation(); showCategoryDocuments('apprenti', 'planche_apprenti')">
+<span>📋 Planches d'Apprenti</span>
+<i class="h-4 w-4" data-lucide="chevron-right"></i>
+</div>
+<div class="category-item bg-white bg-opacity-20 text-white border-white border-opacity-30" onclick="event.stopPropagation(); showCategoryDocuments('apprenti', 'planche_maitre_1')">
+<span>📜 Planches de Maître 1er Degré</span>
+<i class="h-4 w-4" data-lucide="chevron-right"></i>
+</div>
+<div class="category-item bg-white bg-opacity-20 text-white border-white border-opacity-30" onclick="event.stopPropagation(); showCategoryDocuments('apprenti', 'planche_tracee_1')">
+<span>✍️ Planches Tracées 1er Degré</span>
+<i class="h-4 w-4" data-lucide="chevron-right"></i>
+</div>
+<div class="category-item bg-white bg-opacity-20 text-white border-white border-opacity-30" onclick="event.stopPropagation(); showCategoryDocuments('apprenti', 'mot_orateur_1')">
+<span>🎤 Mots de l'Orateur 1er Degré</span>
+<i class="h-4 w-4" data-lucide="chevron-right"></i>
+</div>
+<div class="category-item bg-white bg-opacity-20 text-white border-white border-opacity-30" onclick="event.stopPropagation(); showCategoryDocuments('apprenti', 'rituel_1')">
+<span>📖 Rituels 1er Degré</span>
+<i class="h-4 w-4" data-lucide="chevron-right"></i>
+</div>
+</div>
+</div>
+</div>
+<!-- Compagnon Card -->
+<div class="degree-card compagnon text-white rounded-lg p-6 card-hover disabled" id="compagnonCard" onclick="showTab('compagnon')">
+<div class="text-center">
+<i class="h-12 w-12 mx-auto mb-4" data-lucide="compass"></i>
+<h3 class="text-xl font-bold mb-2">2ème Degré R.E.A.A</h3>
+<p class="opacity-90 mb-4">Compagnon Franc-Maçon</p>
+<div class="space-y-2">
+<div class="category-item bg-white bg-opacity-20 text-white border-white border-opacity-30" onclick="event.stopPropagation(); showCategoryDocuments('compagnon', 'adherents')">
+<span>👥 Adhérents</span>
+<i class="h-4 w-4" data-lucide="chevron-right"></i>
+</div>
+<div class="category-item bg-white bg-opacity-20 text-white border-white border-opacity-30" onclick="event.stopPropagation(); showCategoryDocuments('compagnon', 'planche_compagnon')">
+<span>📋 Planches de Compagnon</span>
+<i class="h-4 w-4" data-lucide="chevron-right"></i>
+</div>
+<div class="category-item bg-white bg-opacity-20 text-white border-white border-opacity-30" onclick="event.stopPropagation(); showCategoryDocuments('compagnon', 'planche_tracee_2')">
+<span>✍️ Planches Tracées 2ème Degré</span>
+<i class="h-4 w-4" data-lucide="chevron-right"></i>
+</div>
+<div class="category-item bg-white bg-opacity-20 text-white border-white border-opacity-30" onclick="event.stopPropagation(); showCategoryDocuments('compagnon', 'mot_orateur_2')">
+<span>🎤 Mots de l'Orateur 2ème Degré</span>
+<i class="h-4 w-4" data-lucide="chevron-right"></i>
+</div>
+<div class="category-item bg-white bg-opacity-20 text-white border-white border-opacity-30" onclick="event.stopPropagation(); showCategoryDocuments('compagnon', 'rituel_2')">
+<span>📖 Rituels 2ème Degré</span>
+<i class="h-4 w-4" data-lucide="chevron-right"></i>
+</div>
+</div>
+</div>
+</div>
+<!-- Maître Card -->
+<div class="degree-card maitre text-white rounded-lg p-6 card-hover disabled" id="maitreCard" onclick="showTab('maitre')">
+<div class="text-center">
+<i class="h-12 w-12 mx-auto mb-4" data-lucide="crown"></i>
+<h3 class="text-xl font-bold mb-2">3ème Degré R.E.A.A</h3>
+<p class="opacity-90 mb-4">Maître Franc-Maçon</p>
+<div class="space-y-2">
+<div class="category-item bg-white bg-opacity-20 text-white border-white border-opacity-30" onclick="event.stopPropagation(); showCategoryDocuments('maitre', 'adherents')">
+<span>👥 Adhérents</span>
+<i class="h-4 w-4" data-lucide="chevron-right"></i>
+</div>
+<div class="category-item bg-white bg-opacity-20 text-white border-white border-opacity-30" onclick="event.stopPropagation(); showCategoryDocuments('maitre', 'planche_maitre')">
+<span>📋 Planches de Maître</span>
+<i class="h-4 w-4" data-lucide="chevron-right"></i>
+</div>
+<div class="category-item bg-white bg-opacity-20 text-white border-white border-opacity-30" onclick="event.stopPropagation(); showCategoryDocuments('maitre', 'planche_tracee_3')">
+<span>✍️ Planches Tracées 3ème Degré</span>
+<i class="h-4 w-4" data-lucide="chevron-right"></i>
+</div>
+<div class="category-item bg-white bg-opacity-20 text-white border-white border-opacity-30" onclick="event.stopPropagation(); showCategoryDocuments('maitre', 'mot_orateur_3')">
+<span>🎤 Mots de l'Orateur 3ème Degré</span>
+<i class="h-4 w-4" data-lucide="chevron-right"></i>
+</div>
+<div class="category-item bg-white bg-opacity-20 text-white border-white border-opacity-30" onclick="event.stopPropagation(); showCategoryDocuments('maitre', 'rituel_3')">
+<span>📖 Rituels 3ème Degré</span>
+<i class="h-4 w-4" data-lucide="chevron-right"></i>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Category Documents Content -->
+<div class="content-section" id="categoryDocumentsContent">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-2xl font-bold text-gray-900" id="categoryTitle"></h2>
+<button class="btn-secondary" onclick="showTab('accueil')">
+<i class="h-4 w-4 inline mr-2" data-lucide="arrow-left"></i>
+                    Retour à l'accueil
+                </button>
+</div>
+<div class="space-y-4" id="categoryDocumentsList"></div>
+</div>
+<!-- Histoire Content -->
+<div class="content-section" id="histoireContent">
+<div class="bg-white rounded-lg shadow-sm p-8">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-2xl font-bold text-gray-900">Histoire de l'Etoile du Temple</h2>
+<button class="btn-primary" id="editHistoryBtn" onclick="editHistory()" style="display: none;">
+<i class="h-4 w-4 inline mr-2" data-lucide="edit"></i>
+                        Modifier
+                    </button>
+</div>
+<div class="prose max-w-none text-gray-700 leading-relaxed" id="historyDisplay">
+<p class="text-gray-600">L'histoire de la Loge sera rédigée ici...</p>
+</div>
+<div id="historyEditor" style="display: none;">
+<textarea class="w-full h-64 p-4 border border-gray-300 rounded-lg resize-none" placeholder="Rédigez l'histoire de la Loge..."></textarea>
+</div>
+<div class="mt-4 space-x-4" id="historyActions" style="display: none;">
+<button class="btn-primary" onclick="saveHistory()">
+<i class="h-4 w-4 inline mr-2" data-lucide="save"></i>
+                        Sauvegarder
+                    </button>
+<button class="btn-secondary" onclick="cancelEditHistory()">
+<i class="h-4 w-4 inline mr-2" data-lucide="x"></i>
+                        Annuler
+                    </button>
+</div>
+</div>
+</div>
+<!-- Photos & Vidéos Content -->
+<div class="content-section" id="mediasContent">
+<div class="bg-white rounded-lg shadow-sm p-8">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-2xl font-bold text-gray-900">Photos &amp; Vidéos</h2>
+<button class="btn-primary" id="addMediaBtn" onclick="openMediaModal()" style="display: none;">
+<i class="h-4 w-4 inline mr-2" data-lucide="plus"></i>
+                        Ajouter un média
+                    </button>
+</div>
+<!-- Photos Section -->
+<div class="mb-8">
+<h3 class="text-xl font-semibold text-gray-800 mb-4">
+<i class="h-5 w-5 inline mr-2" data-lucide="camera"></i>
+                        Photos
+                    </h3>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4" id="photosList">
+<p class="text-gray-500 text-center py-8 col-span-full">Aucune photo disponible.</p>
+</div>
+</div>
+<!-- Videos Section -->
+<div>
+<h3 class="text-xl font-semibold text-gray-800 mb-4">
+<i class="h-5 w-5 inline mr-2" data-lucide="video"></i>
+                        Vidéos
+                    </h3>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4" id="videosList">
+<p class="text-gray-500 text-center py-8 col-span-full">Aucune vidéo disponible.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Administration Content -->
+<div class="content-section" id="administrationContent">
+<div class="bg-white rounded-lg shadow-sm p-8">
+<h2 class="text-2xl font-bold text-gray-900 mb-6">Administration</h2>
+<!-- Statistics -->
+<div class="grid md:grid-cols-4 gap-6 mb-8">
+<div class="stats-card">
+<i class="h-8 w-8 mx-auto mb-2" data-lucide="users"></i>
+<div class="text-2xl font-bold" id="statsAdherents">0</div>
+<div class="text-sm opacity-90">Adhérents</div>
+</div>
+<div class="stats-card">
+<i class="h-8 w-8 mx-auto mb-2" data-lucide="file-text"></i>
+<div class="text-2xl font-bold" id="statsDocuments">0</div>
+<div class="text-sm opacity-90">Documents</div>
+</div>
+<div class="stats-card">
+<i class="h-8 w-8 mx-auto mb-2" data-lucide="camera"></i>
+<div class="text-2xl font-bold" id="statsPhotos">0</div>
+<div class="text-sm opacity-90">Photos</div>
+</div>
+<div class="stats-card">
+<i class="h-8 w-8 mx-auto mb-2" data-lucide="video"></i>
+<div class="text-2xl font-bold" id="statsVideos">0</div>
+<div class="text-sm opacity-90">Vidéos</div>
+</div>
+</div>
+<!-- Admin Tabs -->
+<div class="border-b border-gray-200 mb-6">
+<nav class="-mb-px flex space-x-8">
+<button class="admin-tab py-2 px-1 border-b-2 border-blue-500 text-blue-600 font-medium" onclick="showAdminTab('adherents')">
+<i class="h-4 w-4 inline mr-2" data-lucide="users"></i>
+                            Adhérents
+                        </button>
+<button class="admin-tab py-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium" onclick="showAdminTab('documents')">
+<i class="h-4 w-4 inline mr-2" data-lucide="file-text"></i>
+                            Documents
+                        </button>
+<button class="admin-tab py-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium" onclick="showAdminTab('medias')">
+<i class="h-4 w-4 inline mr-2" data-lucide="camera"></i>
+                            Médias
+                        </button>
+</nav>
+</div>
+<!-- Adherents Admin -->
+<div class="admin-content" id="adherentsAdmin">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-lg font-semibold">Gestion des Adhérents</h3>
+<div class="space-x-2">
+<button class="btn-primary" onclick="openAdherentModal()">
+<i class="h-4 w-4 inline mr-2" data-lucide="plus"></i>
+                                Ajouter
+                            </button>
+<button class="btn-secondary" onclick="openImportModal('adherents')">
+<i class="h-4 w-4 inline mr-2" data-lucide="upload"></i>
+                                Importer
+                            </button>
+</div>
+</div>
+<div class="overflow-x-auto" id="adherentsList">
+<p class="text-gray-500 text-center py-4">Aucun adhérent enregistré.</p>
+</div>
+</div>
+<!-- Documents Admin -->
+<div class="admin-content" id="documentsAdmin" style="display: none;">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-lg font-semibold">Gestion des Documents</h3>
+<div class="space-x-2">
+<button class="btn-primary" onclick="openDocumentModal()">
+<i class="h-4 w-4 inline mr-2" data-lucide="plus"></i>
+                                Ajouter
+                            </button>
+<button class="btn-secondary" onclick="openImportModal('documents')">
+<i class="h-4 w-4 inline mr-2" data-lucide="upload"></i>
+                                Importer
+                            </button>
+</div>
+</div>
+<div class="overflow-x-auto" id="documentsList">
+<p class="text-gray-500 text-center py-4">Aucun document enregistré.</p>
+</div>
+</div>
+<!-- Medias Admin -->
+<div class="admin-content" id="mediasAdmin" style="display: none;">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-lg font-semibold">Gestion des Médias</h3>
+<div class="space-x-2">
+<button class="btn-primary" onclick="openMediaModal(null, 'photo')">
+<i class="h-4 w-4 inline mr-2" data-lucide="camera"></i>
+                                Ajouter Photo
+                            </button>
+<button class="btn-primary" onclick="openMediaModal(null, 'video')">
+<i class="h-4 w-4 inline mr-2" data-lucide="video"></i>
+                                Ajouter Vidéo
+                            </button>
+</div>
+</div>
+<div class="grid md:grid-cols-2 gap-6">
+<div>
+<h4 class="font-medium mb-2">Photos</h4>
+<div id="adminPhotosList"></div>
+</div>
+<div>
+<h4 class="font-medium mb-2">Vidéos</h4>
+<div id="adminVideosList"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Login Modal -->
+<div class="modal" id="loginModal">
+<div class="modal-content">
+<h3 class="text-xl font-bold mb-4">Connexion</h3>
+<form id="loginForm">
+<div class="mb-4">
+<label class="block text-sm font-medium text-gray-700 mb-2">Matricule</label>
+<input class="w-full p-3 border border-gray-300 rounded-lg" id="loginMatricule" required="" type="text"/>
+</div>
+<div class="mb-6">
+<label class="block text-sm font-medium text-gray-700 mb-2">Date de naissance (DDMMYYYY)</label>
+<input class="w-full p-3 border border-gray-300 rounded-lg" id="loginPassword" placeholder="Ex: 15031980" required="" type="text"/>
+</div>
+<div class="flex justify-end space-x-4">
+<button class="btn-secondary" onclick="closeLoginModal()" type="button">Annuler</button>
+<button class="btn-primary" type="submit">Se connecter</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Logo Modal -->
+<div class="modal" id="logoModal">
+<div class="modal-content">
+<h3 class="text-xl font-bold mb-4">Ajouter/Modifier le Logo</h3>
+<form id="logoForm">
+<div class="mb-4">
+<label class="block text-sm font-medium text-gray-700 mb-2">URL Google Drive du logo</label>
+<input class="w-full p-3 border border-gray-300 rounded-lg" id="logoUrl" placeholder="https://drive.google.com/file/d/..." required="" type="url"/>
+<p class="text-sm text-gray-500 mt-1">Le fichier doit être partagé publiquement</p>
+</div>
+<div class="flex justify-end space-x-4">
+<button class="btn-secondary" onclick="closeLogoModal()" type="button">Annuler</button>
+<button class="btn-primary" type="submit">Sauvegarder</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Adherent Modal -->
+<div class="modal" id="adherentModal">
+<div class="modal-content">
+<h3 class="text-xl font-bold mb-4" id="adherentModalTitle">Ajouter un Adhérent</h3>
+<form id="adherentForm">
+<div class="grid md:grid-cols-2 gap-4 mb-4">
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Nom *</label>
+<input class="w-full p-3 border border-gray-300 rounded-lg" id="adherentNom" required="" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Prénom *</label>
+<input class="w-full p-3 border border-gray-300 rounded-lg" id="adherentPrenom" required="" type="text"/>
+</div>
+</div>
+<div class="grid md:grid-cols-2 gap-4 mb-4">
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Matricule *</label>
+<input class="w-full p-3 border border-gray-300 rounded-lg" id="adherentMatricule" required="" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Grade *</label>
+<select class="w-full p-3 border border-gray-300 rounded-lg" id="adherentGrade" required="">
+<option value="">Sélectionner un grade</option>
+<option value="1">1er Degré</option>
+<option value="2">2ème Degré</option>
+<option value="3">3ème Degré</option>
+</select>
+</div>
+</div>
+<div class="mb-4">
+<label class="block text-sm font-medium text-gray-700 mb-2">Date de naissance * (DD/MM/YYYY)</label>
+<input class="w-full p-3 border border-gray-300 rounded-lg" id="adherentDateNaissance" placeholder="Ex: 15/03/1980" required="" type="text"/>
+</div>
+<div class="grid md:grid-cols-2 gap-4 mb-6">
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Portable</label>
+<input class="w-full p-3 border border-gray-300 rounded-lg" id="adherentPortable" type="tel"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+<input class="w-full p-3 border border-gray-300 rounded-lg" id="adherentEmail" type="email"/>
+</div>
+</div>
+<div class="flex justify-end space-x-4">
+<button class="btn-secondary" onclick="closeAdherentModal()" type="button">Annuler</button>
+<button class="btn-primary" type="submit">Sauvegarder</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Document Modal -->
+<div class="modal" id="documentModal">
+<div class="modal-content">
+<h3 class="text-xl font-bold mb-4" id="documentModalTitle">Ajouter un Document</h3>
+<form id="documentForm">
+<div class="mb-4">
+<label class="block text-sm font-medium text-gray-700 mb-2">Nom du document *</label>
+<input class="w-full p-3 border border-gray-300 rounded-lg" id="documentNom" required="" type="text"/>
+</div>
+<div class="grid md:grid-cols-2 gap-4 mb-4">
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Type de document *</label>
+<select class="w-full p-3 border border-gray-300 rounded-lg" id="documentType" required="">
+<option value="">Sélectionner un type</option>
+<option value="Planche d'apprenti">Planche d'apprenti</option>
+<option value="Planche de compagnon">Planche de compagnon</option>
+<option value="Planche de maître">Planche de maître</option>
+<option value="Planche tracée">Planche tracée</option>
+<option value="Mot de l'orateur">Mot de l'orateur</option>
+<option value="Rituel">Rituel</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Niveau d'accès *</label>
+<select class="w-full p-3 border border-gray-300 rounded-lg" id="documentAccessLevel" required="">
+<option value="">Sélectionner un niveau</option>
+<option value="1">1er Degré</option>
+<option value="2">2ème Degré</option>
+<option value="3">3ème Degré</option>
+</select>
+</div>
+</div>
+<div class="grid md:grid-cols-2 gap-4 mb-4">
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Conférencier</label>
+<input class="w-full p-3 border border-gray-300 rounded-lg" id="documentConferencier" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Date (DD/MM/YYYY)</label>
+<input class="w-full p-3 border border-gray-300 rounded-lg" id="documentDate" placeholder="Ex: 15/03/2024" type="text"/>
+</div>
+</div>
+<div class="mb-6">
+<label class="block text-sm font-medium text-gray-700 mb-2">URL Google Drive *</label>
+<input class="w-full p-3 border border-gray-300 rounded-lg" id="documentUrl" placeholder="https://drive.google.com/file/d/..." required="" type="url"/>
+<p class="text-sm text-gray-500 mt-1">Le fichier doit être partagé publiquement</p>
+</div>
+<div class="flex justify-end space-x-4">
+<button class="btn-secondary" onclick="closeDocumentModal()" type="button">Annuler</button>
+<button class="btn-primary" type="submit">Sauvegarder</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Media Modal -->
+<div class="modal" id="mediaModal">
+<div class="modal-content">
+<h3 class="text-xl font-bold mb-4" id="mediaModalTitle">Ajouter un Média</h3>
+<form id="mediaForm">
+<div class="mb-4">
+<label class="block text-sm font-medium text-gray-700 mb-2">Type de média *</label>
+<select class="w-full p-3 border border-gray-300 rounded-lg" id="mediaType" required="">
+<option value="">Sélectionner un type</option>
+<option value="photo">Photo</option>
+<option value="video">Vidéo</option>
+</select>
+</div>
+<div class="mb-4">
+<label class="block text-sm font-medium text-gray-700 mb-2">Titre *</label>
+<input class="w-full p-3 border border-gray-300 rounded-lg" id="mediaTitle" required="" type="text"/>
+</div>
+<div class="mb-4">
+<label class="block text-sm font-medium text-gray-700 mb-2">URL Google Drive *</label>
+<input class="w-full p-3 border border-gray-300 rounded-lg" id="mediaUrl" placeholder="https://drive.google.com/file/d/..." required="" type="url"/>
+<p class="text-sm text-gray-500 mt-1">Le fichier doit être partagé publiquement</p>
+</div>
+<div class="mb-6">
+<label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+<textarea class="w-full p-3 border border-gray-300 rounded-lg" id="mediaDescription" rows="3"></textarea>
+</div>
+<div class="flex justify-end space-x-4">
+<button class="btn-secondary" onclick="closeMediaModal()" type="button">Annuler</button>
+<button class="btn-primary" type="submit">Sauvegarder</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Import Modal -->
+<div class="modal" id="importModal">
+<div class="modal-content">
+<h3 class="text-xl font-bold mb-4" id="importModalTitle">Importer des données</h3>
+<div class="mb-4 p-4 bg-gray-50 rounded-lg" id="importFormat">
+<!-- Format will be populated by JavaScript -->
+</div>
+<form id="importForm">
+<div class="mb-6">
+<label class="block text-sm font-medium text-gray-700 mb-2">Fichier CSV</label>
+<input accept=".csv" class="w-full p-3 border border-gray-300 rounded-lg" id="importFile" required="" type="file"/>
+</div>
+<div class="flex justify-end space-x-4">
+<button class="btn-secondary" onclick="closeImportModal()" type="button">Annuler</button>
+<button class="btn-primary" type="submit">Importer</button>
+</div>
+</form>
+</div>
+</div>
+<script src="app.js"></script>
+<script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
